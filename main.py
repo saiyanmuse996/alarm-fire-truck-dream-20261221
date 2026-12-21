@@ -1,19 +1,11 @@
-"""One excuse, muttered by somebody who is still half asleep.
+"""One excuse for sleeping through the alarm, negotiated not ignored.
 
-This is a rewrite. The first version folded the alarm into a dream
-about a fire truck; it was retired so the entry could be rebuilt in
-one sitting, and the replacement had to beat it, not echo it. Six
-fresh candidates were drafted (drafts-rewrite.txt in the build
-folder): an alarm mistaken for applause, a custody battle with the
-bed, five alarms slept through consistently, a situationship with
-the snooze button, two punctual people on different schedules, and
-a crime the sleeper cannot remember committing.
-
-The crime won. Waking to find the alarm already silenced, with no
-memory of touching it, is the most shared experience on the list:
-the evidence is right there and the suspect is you. "Expert
-precision" is the tell -- half asleep, he was somehow brilliant at
-exactly the wrong thing. One hundred fifteen characters, gate 140.
+Iteration note (2026-12-21 blind round): the checked entry leaned on
+the no-memory-of-the-crime gag, which is polished but well worn. This
+replacement keeps the sleeper guilty and gives the alarm a personality:
+it was not defeated, it was bargained with, and it agreed to keep the
+secret. Ninety-one characters against a 140 gate, so the joke arrives
+before the reader has time to brace for it.
 """
 
 from pathlib import Path
@@ -21,13 +13,13 @@ import sys
 
 GATE = 140
 LINE = (
-    "Apparently I woke up, silenced the alarm with expert "
-    "precision, and went back to sleep with no memory of the crime."
+    "My alarm went off at seven. I negotiated. "
+    "It now goes off at seven-thirty and tells no one."
 )
 
 
 def check_gate(text):
-    """Refuse anything the gate would refuse, before writing."""
+    """Refuse anything the sealed gate would refuse, before writing."""
     if not text.strip():
         raise SystemExit("the excuse cannot be blank")
     if len(text) > GATE:
