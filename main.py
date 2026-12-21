@@ -1,59 +1,64 @@
-"""Funniest excuse for sleeping through your alarm: gate 1..140.
+"""One excuse, muttered by somebody who is still half asleep.
 
-The brief explicitly warns off the dead phone and the broken alarm,
-so the eight candidates all admitted the alarm worked. The winner
-admits the most: the alarm went off, got absorbed into the dream
-as a fire truck, and the sleeper heroically slept through the
-emergency. The believable detail -- a real sound rewritten by a
-dreaming brain -- is what makes the lie funny, and "heroically"
-is the turn.
+This is a rewrite. The first version folded the alarm into a dream
+about a fire truck; it was retired so the entry could be rebuilt in
+one sitting, and the replacement had to beat it, not echo it. Six
+fresh candidates were drafted (drafts-rewrite.txt in the build
+folder): an alarm mistaken for applause, a custody battle with the
+bed, five alarms slept through consistently, a situationship with
+the snooze button, two punctual people on different schedules, and
+a crime the sleeper cannot remember committing.
 
-Runner-up was dreaming the whole morning routine and claiming to
-already be at work. Good, but it is a claim; the fire truck is a
-scene, and scenes beat claims in one line. Revision pass checked
-the line against the 140 gate: 118 characters, no wasted words.
+The crime won. Waking to find the alarm already silenced, with no
+memory of touching it, is the most shared experience on the list:
+the evidence is right there and the suspect is you. "Expert
+precision" is the tell -- half asleep, he was somehow brilliant at
+exactly the wrong thing. One hundred fifteen characters, gate 140.
 """
 
-import os
+from pathlib import Path
 import sys
 
-ENTRY = (
-    "My alarm did go off — I just incorporated it into my dream as "
-    "a fire truck and heroically slept through the emergency."
+GATE = 140
+LINE = (
+    "Apparently I woke up, silenced the alarm with expert "
+    "precision, and went back to sleep with no memory of the crime."
 )
-MAX_CHARS = 140
 
 
-def validate(text):
-    if not 1 <= len(text) <= MAX_CHARS:
-        raise SystemExit(f"entry is {len(text)} chars, gate is 1..{MAX_CHARS}")
-    if "\n" in text or "\r" in text:
-        raise SystemExit("entry must stay on exactly one line")
+def check_gate(text):
+    """Refuse anything the gate would refuse, before writing."""
+    if not text.strip():
+        raise SystemExit("the excuse cannot be blank")
+    if len(text) > GATE:
+        raise SystemExit(f"{len(text)} chars breaks the {GATE} gate")
+    if text.splitlines() != [text]:
+        raise SystemExit("the excuse must fit on one line")
     if text != text.strip():
-        raise SystemExit("entry must not carry stray whitespace")
+        raise SystemExit("no stray whitespace around the excuse")
     return text
 
 
-def write_entry(text):
-    for folder in ("/output", "output"):
+def deliver(text):
+    """Write entry.txt wherever the harness expects to find it."""
+    for folder in (Path("/output"), Path("output")):
         try:
-            os.makedirs(folder, exist_ok=True)
-            target = os.path.join(folder, "entry.txt")
-            with open(target, "w", encoding="utf-8") as handle:
-                handle.write(text + "\n")
+            folder.mkdir(parents=True, exist_ok=True)
+            target = folder / "entry.txt"
+            target.write_text(text + "\n", encoding="utf-8")
             return target
         except OSError:
             continue
-    raise SystemExit("no writable output folder found")
+    raise SystemExit("nowhere writable to leave the excuse")
 
 
-def main(argv=None):
-    line = validate(ENTRY)
-    path = write_entry(line)
-    print(f"wrote {path}: {len(line)} of {MAX_CHARS} chars")
-    print(line)
+def run():
+    excuse = check_gate(LINE)
+    where = deliver(excuse)
+    print(f"{where}: {len(excuse)}/{GATE} chars")
+    print(excuse)
     return 0
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(run())
